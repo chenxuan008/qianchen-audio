@@ -1,0 +1,42 @@
+name: deploy-pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 拉取页面
+        run: |
+          mkdir -p site
+          curl -fsSL https://qianchen-audio.surge.sh/ -o site/index.html
+          ls -l site/index.html
+      - name: 回写仓库
+        run: |
+          git config user.name "qianchen-deploy"
+          git config user.email "deploy@users.noreply.github.com"
+          cp site/index.html index.html
+          git add index.html
+          git diff --cached --quiet || git commit -m "sync: 同步最新下单页"
+          git push
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
