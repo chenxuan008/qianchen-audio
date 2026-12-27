@@ -13,6 +13,10 @@
 - `gh-pages` 分支：同内容的发布分支
 - `.github/workflows/gh-pages.yml`：从源站拉取最新页面并推送到 `gh-pages`
 
+## 更新日志
+
+- 2026-12-27：优惠设置新增「仅新客首单」；老客手机号自动隐藏新客立减，提交时二次校验。
+
 ## 更新方式
 
 页面更新后，在 Actions 里运行 `publish-gh-pages` / `sync-site`，站点会在 1 分钟内刷新。
